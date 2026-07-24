@@ -28,6 +28,10 @@ type apiModel struct {
 	Aliases       []string       `json:"aliases,omitempty"`
 	Capabilities  map[string]any `json:"capabilities,omitempty"`
 	ContextLength int            `json:"context_length,omitempty"`
+	Provider      string         `json:"provider,omitempty"`
+	ProviderModel string         `json:"providerModel,omitempty"`
+	LifecyclePool string         `json:"lifecyclePool,omitempty"`
+	Residency     string         `json:"residency,omitempty"`
 }
 
 type apiProfile struct {
@@ -122,6 +126,10 @@ func (s *Server) modelStatus() []apiModel {
 			Aliases:       mc.Aliases,
 			Capabilities:  capsMap,
 			ContextLength: ctxLen,
+			Provider:      mc.Provider,
+			ProviderModel: mc.ProviderModel,
+			LifecyclePool: mc.LifecyclePool,
+			Residency:     mc.Residency,
 		})
 	}
 
