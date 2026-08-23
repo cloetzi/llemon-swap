@@ -174,8 +174,8 @@ func TestProcessCommand_StartStop(t *testing.T) {
 	if rr.Code != http.StatusServiceUnavailable {
 		t.Errorf("before start: expected 503, got %d", rr.Code)
 	}
-	if body := rr.Body.String(); !strings.Contains(body, `"src":"llama-swap"`) || !strings.Contains(body, "process is not ready") {
-		t.Errorf("before start: expected llama-swap error envelope, got %q", body)
+	if body := rr.Body.String(); !strings.Contains(body, `"src":"llemon-swap"`) || !strings.Contains(body, "process is not ready") {
+		t.Errorf("before start: expected llemon-swap error envelope, got %q", body)
 	}
 
 	runErr := runAsync(t, p)
@@ -213,8 +213,8 @@ func TestProcessCommand_StartStop(t *testing.T) {
 	if rr.Code != http.StatusServiceUnavailable {
 		t.Errorf("after stop: expected 503, got %d", rr.Code)
 	}
-	if body := rr.Body.String(); !strings.Contains(body, `"src":"llama-swap"`) || !strings.Contains(body, "process is not ready") {
-		t.Errorf("after stop: expected llama-swap error envelope, got %q", body)
+	if body := rr.Body.String(); !strings.Contains(body, `"src":"llemon-swap"`) || !strings.Contains(body, "process is not ready") {
+		t.Errorf("after stop: expected llemon-swap error envelope, got %q", body)
 	}
 }
 

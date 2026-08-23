@@ -10,7 +10,7 @@ import (
 
 	"github.com/mostlygeek/llama-swap/internal/logmon"
 	"github.com/mostlygeek/llama-swap/internal/provider"
-	"github.com/mostlygeek/llama-swap/internal/shared"
+	"github.com/mostlygeek/llama-swap/internal/swaputil"
 )
 
 // ProviderModel adapts a model on a long-lived provider to the existing
@@ -49,7 +49,7 @@ func NewProviderModel(id string, manager *provider.Manager, logger *logmon.Monit
 			}
 		},
 		ErrorHandler: func(w http.ResponseWriter, r *http.Request, _ error) {
-			shared.SendError(w, r, provider.Error{
+			swaputil.SendError(w, r, provider.Error{
 				Provider: manager.Name(),
 				Code:     "provider_inference_failed",
 				Message:  "provider inference request failed",
@@ -146,7 +146,7 @@ func (p *ProviderModel) State() ProcessState {
 
 func (p *ProviderModel) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if state := p.State(); state != StateReady {
-		shared.SendError(w, r, provider.Error{
+		swaputil.SendError(w, r, provider.Error{
 			Code:    "model_not_ready",
 			Message: "provider model is not ready",
 			Status:  http.StatusServiceUnavailable,

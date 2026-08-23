@@ -195,7 +195,7 @@ models:
 	}
 	t.Cleanup(func() { st.Close() })
 	discard := logmon.NewWriter(io.Discard)
-	server, err := New(cfg, discard, discard, discard, nil, st, BuildInfo{})
+	server, err := New(cfg, discard, discard, discard, nil, st, BuildInfo{}, nil)
 	if err != nil {
 		t.Fatalf("New: %v", err)
 	}
